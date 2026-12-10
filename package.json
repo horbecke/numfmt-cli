@@ -1,0 +1,15 @@
+{
+  "name": "numfmt-cli",
+  "version": "0.1.0",
+  "description": "Locale-independent number formatting CLI",
+  "type": "module",
+  "bin": {
+    "numfmt": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  },
+  "author": "Maja Nordin",
+  "license": "MIT"
+}
