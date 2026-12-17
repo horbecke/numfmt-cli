@@ -10,5 +10,6 @@ node --experimental-strip-types src/cli.ts 1234567.891 --decimals 2
 ```
 
 Flags: `--decimals`, `--separator`, `--decimal-point`, `--grouping`, `--trim`.
+Numbers can also arrive on stdin. Exit code is 2 for bad flags, 1 for bad input.
 
 Tests: `npm test`
