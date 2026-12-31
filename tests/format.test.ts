@@ -13,6 +13,12 @@ test("rounds half up at the requested precision", () => {
   assert.equal(formatNumber("9.95", { decimals: 1 }), "10.0");
 });
 
+test("carries across every digit", () => {
+  assert.equal(formatNumber("999.999", { decimals: 2 }), "1,000.00");
+  assert.equal(formatNumber("99.99", { decimals: 0 }), "100");
+  assert.equal(formatNumber("-9.99", { decimals: 1 }), "-10.0");
+});
+
 test("keeps the sign on negative values", () => {
   assert.equal(formatNumber("-1234.5", { decimals: 1 }), "-1,234.5");
   assert.equal(formatNumber("-0.4", { decimals: 0 }), "-0");
@@ -41,4 +47,5 @@ test("rejects malformed input and options", () => {
   assert.throws(() => formatNumber(""), FormatError);
   assert.throws(() => resolveOptions({ decimals: 13 }), FormatError);
   assert.throws(() => resolveOptions({ grouping: 0 }), FormatError);
+  assert.throws(() => resolveOptions({ separator: ".", decimalPoint: "." }), FormatError);
 });
